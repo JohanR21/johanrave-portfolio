@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Página no encontrada · Johan Rave Trochez"
+  description="La dirección solicitada no existe en este sitio."
+  canonical={false}
+  current="error"
+>
+  <section class="error marco" aria-labelledby="error-titulo">
+    <h1 id="error-titulo">Página no encontrada</h1>
+    <p>Esta dirección no existe en el sitio. Revisa que esté bien escrita o vuelve a la portada.</p>
+    <p class="acciones">
+      <a class="btn btn--primario" href="/">Volver a la portada</a>
+    </p>
+  </section>
+</Base>

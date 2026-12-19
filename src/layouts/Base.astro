@@ -1,0 +1,71 @@
+---
+// Plantilla común. Sin <script> ni estilos inline: todo el CSS sale de un archivo
+// externo, que es lo único que la CSP (style-src 'self') permite.
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /** false en la página 404: no tiene URL canónica propia. */
+  canonical?: boolean;
+  /** Ruta de la página actual, para marcar la navegación. */
+  current?: 'inicio' | 'caso' | 'error';
+}
+
+const { title, description, canonical = true, current = 'inicio' } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const home = current === 'inicio';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#16151c" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {canonical && <link rel="canonical" href={canonicalURL} />}
+    {canonical && <meta property="og:type" content="website" />}
+    {canonical && <meta property="og:title" content={title} />}
+    {canonical && <meta property="og:description" content={description} />}
+    {canonical && <meta property="og:url" content={canonicalURL} />}
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header class="cabecera">
+      <div class="marco cabecera__fila">
+        <a class="firma" href="/" aria-current={home ? 'page' : undefined}>Johan Rave Trochez</a>
+        {
+          current === 'caso' ? (
+            <a class="btn btn--secundario" href="/">
+              Volver a la portada
+            </a>
+          ) : (
+            <nav aria-label="Secciones">
+              <ul class="nav">
+                <li><a href="/#proyectos">Proyectos</a></li>
+                <li><a href="/#como-trabajo">Cómo trabajo</a></li>
+                <li><a href="/#contacto">Contacto</a></li>
+              </ul>
+            </nav>
+          )
+        }
+      </div>
+    </header>
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="pie">
+      <div class="marco pie__fila">
+        <p>© 2026 Johan Rave Trochez</p>
+        <p>
+          Sitio estático: sin JavaScript, sin cookies y sin recursos de terceros.
+          <a href="/.well-known/security.txt">security.txt</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

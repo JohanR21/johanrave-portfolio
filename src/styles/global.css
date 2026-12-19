@@ -1,0 +1,720 @@
+/* Johan Rave Trochez · hoja única del sitio.
+   Reglas: sin fuentes externas, sin animaciones, sin opacity en texto; el contraste
+   se cumple desde la primera pintura. Estados y bordes visibles en forced-colors. */
+
+:root {
+  color-scheme: dark;
+
+  /* Paleta "obsidiana": tinta violácea, acento iris, dorado solo para estados. */
+  --bg: #16151c;
+  --surface: #1f1e28;
+  --surface-2: #2a2935;
+  --line: #3e3c4d;
+  --line-strong: #5d5a70;
+  --text: #ecebf3;
+  --muted: #b6b4c5;
+  --iris: #bdb9ff;
+  --iris-hover: #dcdaff;
+  --gold: #e6c27a;
+  --focus: #f2d08a;
+
+  --serif: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, 'Noto Serif', 'DejaVu Serif', serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Ubuntu, Cantarell, 'Helvetica Neue', Arial,
+    sans-serif;
+  --mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'Segoe UI Mono', 'DejaVu Sans Mono', Menlo, Consolas,
+    monospace;
+
+  --radius: 10px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--serif);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 5vw + 1rem, 3.25rem);
+  letter-spacing: -0.01em;
+  margin: 0 0 1.25rem;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 2vw + 1.1rem, 2.25rem);
+  margin: 0 0 1.75rem;
+}
+
+h3 {
+  font-size: 1.375rem;
+  margin: 0 0 0.75rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--iris);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--iris-hover);
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.875em;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.05em 0.35em;
+  overflow-wrap: anywhere;
+}
+
+strong {
+  color: var(--text);
+}
+
+/* --- Estructura ---------------------------------------------------------------- */
+
+.marco {
+  width: 100%;
+  max-width: 74rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.saltar {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: 10;
+  background: var(--iris);
+  color: var(--bg);
+  font-weight: 600;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  border: 2px solid transparent;
+}
+
+.saltar:focus {
+  top: 1rem;
+  color: var(--bg);
+}
+
+.cabecera {
+  border-bottom: 1px solid var(--line);
+}
+
+.cabecera__fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: 0.875rem;
+}
+
+.firma {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--text);
+  text-decoration: none;
+  padding-block: 0.5rem;
+}
+
+.firma:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav a {
+  display: inline-block;
+  padding-block: 0.5rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.pie {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.pie__fila {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding-block: 2rem;
+}
+
+.pie p {
+  margin: 0;
+}
+
+/* --- Botones ------------------------------------------------------------------- */
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 2rem 0 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.1rem;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.btn:hover {
+  text-decoration: none;
+}
+
+.btn--primario {
+  background: var(--iris);
+  color: var(--bg);
+}
+
+.btn--primario:hover {
+  background: var(--iris-hover);
+  color: var(--bg);
+}
+
+.btn--secundario {
+  border-color: var(--iris);
+  color: var(--iris);
+}
+
+.btn--secundario:hover {
+  background: var(--surface-2);
+  color: var(--iris-hover);
+}
+
+/* --- Portada -------------------------------------------------------------------- */
+
+.portada {
+  display: grid;
+  gap: 3rem;
+  padding-block: clamp(3rem, 8vw, 6rem);
+}
+
+.portada__nombre {
+  font-size: clamp(2.75rem, 7vw + 1rem, 5.25rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.75rem;
+}
+
+.portada__lead {
+  font-size: clamp(1.125rem, 0.6vw + 1rem, 1.3125rem);
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 36rem;
+}
+
+/* Panel con las cabeceras reales: la pieza memorable de la portada. */
+.recibo {
+  margin: 0;
+  align-self: start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.25rem 1.1rem;
+}
+
+.recibo__titulo {
+  font-weight: 600;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.recibo__cuerpo {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.recibo__linea {
+  margin-block: 0.4rem;
+}
+
+.recibo__linea dt {
+  display: inline;
+  color: var(--iris);
+  margin-inline-end: 0.6ch;
+}
+
+.recibo__linea dd {
+  display: inline;
+  margin: 0;
+}
+
+.recibo__linea--multi dd {
+  display: block;
+  padding-inline-start: 2ch;
+}
+
+.recibo__nota {
+  margin: 1rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+@media (min-width: 62rem) {
+  .portada {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 4rem;
+    align-items: start;
+  }
+}
+
+/* --- Secciones ------------------------------------------------------------------- */
+
+/* El separador va dentro del marco para alinearse con el texto, no con el margen. */
+.seccion {
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.seccion::before {
+  content: '';
+  display: block;
+  border-top: 1px solid var(--line);
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.proyecto {
+  display: grid;
+  gap: 2rem;
+}
+
+.proyecto p {
+  max-width: 40rem;
+}
+
+.proyecto__titulo {
+  font-size: clamp(1.5rem, 1vw + 1.2rem, 1.875rem);
+}
+
+.proyecto__stack {
+  color: var(--muted);
+}
+
+.version,
+.estado {
+  display: inline-block;
+  vertical-align: 0.2em;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.version {
+  font-family: var(--mono);
+  color: var(--iris);
+  border: 1px solid var(--iris);
+}
+
+.estado {
+  color: var(--gold);
+  border: 1px dashed var(--gold);
+}
+
+.evidencia {
+  align-self: start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.evidencia__titulo {
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+
+.evidencia__lista {
+  margin: 0;
+}
+
+.evidencia__fila {
+  padding-block: 0.7rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.evidencia__fila:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.evidencia__fila dt {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.evidencia__fila dd {
+  margin: 0.1rem 0 0;
+}
+
+/* El borde discontinuo marca lo que todavía no existe. */
+.proyecto--diseno {
+  display: block;
+  margin-top: 2.5rem;
+  padding: 1.5rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.proyecto--diseno p:last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 62rem) {
+  .proyecto {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 3.5rem;
+  }
+}
+
+.principios {
+  display: grid;
+  gap: 2rem 3rem;
+}
+
+.principio {
+  border-top: 1px solid var(--line-strong);
+  padding-top: 1.25rem;
+}
+
+.principio p {
+  color: var(--muted);
+  margin: 0;
+  max-width: 34rem;
+}
+
+@media (min-width: 48rem) {
+  .principios {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.este-sitio {
+  max-width: 44rem;
+  margin: 3rem 0 0;
+}
+
+.contacto {
+  font-size: 1.25rem;
+}
+
+.contacto__nota {
+  color: var(--muted);
+  margin: 0;
+}
+
+/* --- Caso de estudio --------------------------------------------------------------- */
+
+.caso {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  padding-block: 2rem 4rem;
+}
+
+.indice-movil {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.indice-movil summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.85rem 1.1rem;
+  min-height: 2.75rem;
+}
+
+.indice-movil nav {
+  padding: 0 1.1rem 1rem;
+}
+
+.indice {
+  display: none;
+}
+
+.indice__titulo {
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+}
+
+.indice__lista,
+.indice__sub {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.indice__lista > li {
+  margin-block: 0.15rem;
+}
+
+.indice__lista a {
+  display: block;
+  padding-block: 0.3rem;
+  color: var(--muted);
+  text-decoration: none;
+  line-height: 1.35;
+}
+
+.indice__lista a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.indice__sub {
+  padding-inline-start: 0.85rem;
+  margin-block: 0.1rem 0.4rem;
+  border-inline-start: 1px solid var(--line);
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 64rem) {
+  .caso {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 3.5rem;
+    padding-block: 3rem 5rem;
+  }
+
+  .indice-movil {
+    display: none;
+  }
+
+  .indice {
+    display: block;
+    position: sticky;
+    top: 1.5rem;
+    align-self: start;
+    max-height: calc(100vh - 3rem);
+    overflow-y: auto;
+    font-size: 0.9375rem;
+  }
+}
+
+/* Contenido Markdown renderizado. */
+.prosa > * {
+  max-width: 70ch;
+}
+
+.prosa > .tabla {
+  max-width: none;
+}
+
+.prosa h1 {
+  margin-bottom: 1.5rem;
+}
+
+.prosa h2 {
+  margin: 3.25rem 0 1.25rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.prosa h3 {
+  margin: 2.25rem 0 0.75rem;
+}
+
+.prosa h2,
+.prosa h3 {
+  scroll-margin-top: 1.5rem;
+}
+
+.prosa ul,
+.prosa ol {
+  padding-inline-start: 1.4rem;
+  margin: 0 0 1.25rem;
+}
+
+.prosa li {
+  margin-block: 0.4rem;
+}
+
+.prosa li::marker {
+  color: var(--muted);
+}
+
+.prosa hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 2.5rem 0;
+}
+
+.tabla {
+  overflow-x: auto;
+  margin-block: 1.5rem 2rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.tabla table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.tabla th,
+.tabla td {
+  min-width: 8.5rem;
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+/* En celdas, el código solo se parte si no cabe: no achica la columna. */
+.tabla code {
+  overflow-wrap: break-word;
+}
+
+.tabla th {
+  background: var(--surface-2);
+  font-weight: 600;
+}
+
+.tabla tr:last-child td {
+  border-bottom: 0;
+}
+
+.caso__volver {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+/* --- 404 ------------------------------------------------------------------------------ */
+
+.error {
+  padding-block: clamp(4rem, 12vw, 8rem);
+}
+
+.error p {
+  color: var(--muted);
+  max-width: 36rem;
+}
+
+/* --- Preferencias del sistema ------------------------------------------------------ */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .btn,
+  .saltar {
+    border: 2px solid LinkText;
+  }
+
+  .recibo,
+  .evidencia,
+  .tabla,
+  .indice-movil,
+  .proyecto--diseno,
+  .version,
+  .estado {
+    border-color: CanvasText;
+  }
+
+  .indice-movil summary {
+    border-bottom: 1px solid CanvasText;
+  }
+
+  :focus-visible {
+    outline: 3px solid Highlight;
+  }
+}

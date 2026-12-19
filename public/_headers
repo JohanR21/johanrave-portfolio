@@ -1,0 +1,18 @@
+# Cabeceras de Cloudflare Pages. scripts/check-dist.mjs exige estos valores exactos.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), hid=(), idle-detection=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+
+# Recursos con hash en el nombre: inmutables.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Despliegues por hash y ramas de vista previa: fuera de buscadores.
+https://:version.johanrave-portfolio.pages.dev/*
+  X-Robots-Tag: noindex

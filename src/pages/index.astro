@@ -1,0 +1,178 @@
+---
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import Base from '../layouts/Base.astro';
+import { parseHeaders } from '../lib/headers.mjs';
+
+// El panel de la portada muestra las cabeceras reales de esta página, leídas de
+// public/_headers en el build: lo que se ve es lo que Cloudflare Pages envía.
+const rules = parseHeaders(readFileSync(join(process.cwd(), 'public', '_headers'), 'utf8'));
+const pageHeaders = rules.find((rule) => rule.pattern === '/*')?.headers ?? [];
+const receipt = pageHeaders.map(([name, value]) => {
+  const lower = name.toLowerCase();
+  if (lower === 'content-security-policy') {
+    return { name: lower, lines: value.split(/;\s*/).map((d, i, all) => d + (i < all.length - 1 ? ';' : '')) };
+  }
+  return { name: lower, lines: [value] };
+});
+
+const demo = 'https://obsidiana-barber-demo.pages.dev/';
+const github = 'https://github.com/JohanR21';
+const caso = '/proyectos/obsidiana-web-blindada/';
+
+const evidencia = [
+  ['Mozilla HTTP Observatory', 'A+ (125/100, 12 de 12 pruebas)'],
+  ['PageSpeed Insights', '100 en Rendimiento, Accesibilidad y Recomendaciones, en móvil y escritorio'],
+  ['Integridad remota', '54 de 54 archivos servidos coinciden con el manifiesto SHA-256'],
+  ['Pruebas automatizadas', '376 de 376 en verde'],
+  ['Imágenes', '0 metadatos en 37, incluido C2PA'],
+  ['Terceros y cookies', '0 y 0'],
+];
+
+const principios = [
+  {
+    id: 'superficie',
+    titulo: 'Superficie mínima',
+    texto:
+      'Lo que no existe no se puede atacar. Sin backend, sin terceros y con JavaScript mínimo, muchos capítulos de ASVS dejan de aplicar. Cada pieza nueva tiene que justificar el riesgo que agrega.',
+  },
+  {
+    id: 'build',
+    titulo: 'Controles en el build',
+    texto:
+      'Las reglas no dependen de la memoria de quien revisa. Si aparece un script inline, un innerHTML, una URL fuera de la lista blanca o un security.txt vencido, el build falla.',
+  },
+  {
+    id: 'caja-negra',
+    titulo: 'Verificación por caja negra',
+    texto:
+      'Cada requisito se comprueba desde afuera con herramientas públicas: Mozilla HTTP Observatory, PageSpeed Insights, curl y openssl. Los desvíos y riesgos residuales se documentan, no se esconden.',
+  },
+  {
+    id: 'manifiesto',
+    titulo: 'Integridad con manifiesto SHA-256',
+    texto:
+      'Cada release deja un manifiesto con el hash de cada archivo publicado, y un script compara el sitio en vivo contra él. Así se responde una pregunta que suele quedar en el aire: si lo publicado es exactamente lo que se auditó.',
+  },
+];
+---
+
+<Base
+  title="Johan Rave Trochez · Desarrollo web seguro y verificable"
+  description="Portafolio de Johan Rave Trochez: sitios web con superficie mínima, controles de seguridad en el build y verificación por caja negra contra OWASP ASVS."
+>
+  <section class="portada marco" aria-labelledby="titulo">
+    <div class="portada__texto">
+      <h1 id="titulo" class="portada__nombre">Johan Rave Trochez</h1>
+      <p class="portada__lead">
+        Desarrollo web seguro: sitios con la menor superficie posible, controles que viven en el build y
+        una seguridad que cualquiera puede comprobar desde afuera, requisito por requisito, contra OWASP ASVS.
+      </p>
+      <p class="acciones">
+        <a class="btn btn--primario" href={caso}>Leer el caso de estudio</a>
+        <a class="btn btn--secundario" href={github} rel="noopener noreferrer">Ver mi GitHub</a>
+      </p>
+    </div>
+
+    <figure class="recibo" aria-labelledby="recibo-titulo">
+      <figcaption id="recibo-titulo" class="recibo__titulo">Cabeceras HTTP de esta página</figcaption>
+      <dl class="recibo__cuerpo">
+        {
+          receipt.map(({ name, lines }) => (
+            <div class:list={['recibo__linea', { 'recibo__linea--multi': lines.length > 1 }]}>
+              <dt>{name}:</dt>
+              {lines.map((l) => (
+                <dd>{l}</dd>
+              ))}
+            </div>
+          ))
+        }
+      </dl>
+      <p class="recibo__nota">
+        Salen de <code>public/_headers</code> al construir el sitio. Compruébalas con
+        <code>curl -sI https://johanrave-portfolio.pages.dev/</code>
+      </p>
+    </figure>
+  </section>
+
+  <section id="proyectos" class="seccion marco" aria-labelledby="proyectos-titulo">
+    <h2 id="proyectos-titulo">Proyectos</h2>
+
+    <article class="proyecto" aria-labelledby="wb-titulo">
+      <div class="proyecto__texto">
+        <h3 id="wb-titulo" class="proyecto__titulo">
+          Web Blindada · Obsidiana Barber Club <span class="version">v1.0.1</span>
+        </h3>
+        <p>
+          Las PYMEs necesitan una web que convierta por WhatsApp, pero casi nunca pueden comprobar si es segura.
+          Web Blindada es una plantilla para negocios de Santiago con una meta concreta: OWASP ASVS 4.0.1 Nivel 1,
+          verificable desde afuera por caja negra. Obsidiana Barber Club, una barbería ficticia, es su primera demo.
+        </p>
+        <p class="proyecto__stack">
+          Astro estático, CSP con Trusted Types, 7,6 KB de JavaScript propio como mejora progresiva y despliegue
+          manual en Cloudflare Pages con manifiesto SHA-256. Incluye modelo STRIDE y pruebas pasivas bajo un
+          acuerdo de alcance alineado con la Ley N.º 21.459.
+        </p>
+        <p class="acciones">
+          <a class="btn btn--primario" href={caso}>Leer el caso de estudio</a>
+          <a class="btn btn--secundario" href={demo} rel="noopener noreferrer">Abrir la demo en vivo</a>
+        </p>
+      </div>
+      <div class="evidencia">
+        <h4 class="evidencia__titulo">Resultados medidos el 19 de diciembre de 2026</h4>
+        <dl class="evidencia__lista">
+          {
+            evidencia.map(([k, v]) => (
+              <div class="evidencia__fila">
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </article>
+
+    <article class="proyecto proyecto--diseno" aria-labelledby="v2-titulo">
+      <h3 id="v2-titulo" class="proyecto__titulo">
+        Obsidiana V2 <span class="estado">En diseño</span>
+      </h3>
+      <p>
+        Reservas sobre Cloudflare Workers y D1, acceso de clientes con código OTP por correo y del personal con
+        OTP más TOTP. Meta: OWASP ASVS 5.0 Nivel 2, con DREAD sobre el modelo de amenazas y diseño conforme a la
+        Ley N.º 21.719 desde el inicio.
+      </p>
+    </article>
+  </section>
+
+  <section id="como-trabajo" class="seccion marco" aria-labelledby="como-titulo">
+    <h2 id="como-titulo">Cómo trabajo</h2>
+    <div class="principios">
+      {
+        principios.map((p) => (
+          <section class="principio" aria-labelledby={`p-${p.id}`}>
+            <h3 id={`p-${p.id}`}>{p.titulo}</h3>
+            <p>{p.texto}</p>
+          </section>
+        ))
+      }
+    </div>
+    <p class="este-sitio">
+      Este portafolio aplica los cuatro: 0 bytes de JavaScript, ningún recurso de terceros, ninguna cookie,
+      las cabeceras del panel de arriba y un manifiesto SHA-256 por release que puedes comparar con el sitio
+      publicado usando <code>scripts/verify-remote.sh</code>.
+    </p>
+  </section>
+
+  <section id="contacto" class="seccion marco" aria-labelledby="contacto-titulo">
+    <h2 id="contacto-titulo">Contacto</h2>
+    <p class="contacto">
+      Mi código y mis proyectos están en
+      <a href={github} rel="noopener noreferrer">github.com/JohanR21</a>.
+    </p>
+    <p class="contacto__nota">
+      Si encuentras un problema de seguridad en este sitio, sigue las indicaciones de
+      <a href="/.well-known/security.txt">security.txt</a>.
+    </p>
+  </section>
+</Base>

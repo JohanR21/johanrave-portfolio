@@ -1,0 +1,5 @@
+# Contacto de seguridad para johanrave-portfolio.pages.dev (RFC 9116)
+Contact: https://github.com/JohanR21
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: es, en
+Canonical: https://johanrave-portfolio.pages.dev/.well-known/security.txt

@@ -1,0 +1,67 @@
+---
+// Fuente única: el mismo Markdown que se lee en GitHub (docs/casos/) se renderiza aquí.
+import Base from '../../layouts/Base.astro';
+import { Content, getHeadings } from '../../../docs/casos/obsidiana-web-blindada.md';
+
+// Índice: secciones (h2) con sus subsecciones (h3).
+const indice: { slug: string; text: string; hijos: { slug: string; text: string }[] }[] = [];
+for (const h of getHeadings()) {
+  if (h.depth === 2) indice.push({ slug: h.slug, text: h.text, hijos: [] });
+  else if (h.depth === 3 && indice.length > 0) indice[indice.length - 1].hijos.push({ slug: h.slug, text: h.text });
+}
+---
+
+<Base
+  title="Caso de estudio: Web Blindada para PYMEs · Johan Rave Trochez"
+  description="Cómo se llevó un sitio estático para una PYME a OWASP ASVS 4.0.1 Nivel 1 verificable por caja negra: arquitectura, STRIDE, trazabilidad ASVS, evidencias y riesgos residuales."
+  current="caso"
+>
+  <div class="caso marco">
+    {/* Dos variantes del mismo índice, sin JS: un <details> plegable en pantallas
+        angostas y una barra lateral fija en anchas. CSS oculta (display: none) la
+        que no corresponde, así que solo una llega al árbol de accesibilidad. */}
+    <details class="indice-movil">
+      <summary>Índice del caso de estudio</summary>
+      <nav aria-label="Índice del caso de estudio">
+        <ol class="indice__lista">
+          {
+            indice.map((s) => (
+              <li>
+                <a href={`#${s.slug}`}>{s.text}</a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+    </details>
+
+    <nav class="indice" aria-label="Índice del caso de estudio">
+      <p class="indice__titulo">Índice</p>
+      <ol class="indice__lista">
+        {
+          indice.map((s) => (
+            <li>
+              <a href={`#${s.slug}`}>{s.text}</a>
+              {s.hijos.length > 0 && (
+                <ol class="indice__sub">
+                  {s.hijos.map((h) => (
+                    <li>
+                      <a href={`#${h.slug}`}>{h.text}</a>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <article class="prosa">
+      <Content />
+      <p class="caso__volver">
+        <a class="btn btn--secundario" href="/">Volver a la portada</a>
+      </p>
+    </article>
+  </div>
+</Base>

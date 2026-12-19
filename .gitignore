@@ -1,0 +1,16 @@
+# Dependencias y salidas de build (se regeneran; nunca se versionan)
+node_modules/
+dist/
+.astro/
+
+# Entornos y secretos (este proyecto no los usa: si aparecen, no se suben)
+.env
+.env.*
+.dev.vars
+.wrangler/
+
+# Ruido del sistema y del editor
+.DS_Store
+*.log
+.vscode/
+.idea/
